@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOHN SCOTT | Audio Engineer & Producer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A84C;
+            --gold-bright: #e0bc5c;
+            --bg-black: #050505;
+            --bg-dark: #0d0d0d;
+            --bg-card: rgba(26, 26, 26, 0.7);
+            --text-gray: #a0a0a0;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: #ffffff;
+            font-family: 'Syne', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- UTILS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gold-text { color: var(--gold); }
+        .text-center { text-align: center; }
+
+        /* --- HERO --- */
+        #hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #hero video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            opacity: 0.75; 
+            filter: grayscale(0.2) brightness(0.9);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, var(--bg-black) 95%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1000px;
+            padding: 0 5%;
+        }
+
+        h1.hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.9;
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        p.hero-subtitle {
+            font-size: 1.3rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 3.5rem;
+            font-weight: 700;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 1.2rem 3.5rem;
+            background: var(--gold);
+            color: #000;
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: var(--transition);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-gold:hover {
+            background: transparent;
+            color: var(--gold);
+            box-shadow: 0 0 30px rgba(201, 168, 76, 0.4);
+        }
+
+        /* --- TICKER --- */
+        .ticker-wrap {
+            background: var(--bg-dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.8rem 0;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .ticker {
+            display: flex;
+            white-space: nowrap;
+            animation: tickerScroll 45s linear infinite;
+        }
+
+        .ticker span {
+            font-family: 'Space Mono', monospace;
+            color: #ffffff;
+            font-size: 0.9rem;
+            margin-right: 5rem;
+            opacity: 0.6;
+            letter-spacing: 0.15em;
+        }
+
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- ABOUT --- */
+        section {
+            padding: 10rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--gold);
+            z-index: -1;
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+        }
+
+        h2.section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4.5rem;
+            margin-bottom: 2.5rem;
+            line-height: 1;
+        }
+
+        .about-copy {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            font-family: 'Syne', sans-serif;
+            font-weight: 400;
+        }
+
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+            height: 650px; /* Increased height for editorial portrait feel */
+            background: #000;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Keeps it sharp, but now with more vertical space */
+            object-position: center top; /* Focus on faces */
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.03);
+            filter: brightness(1.1);
+        }
+
+        /* --- SERVICES --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(15px);
+            padding: 4rem 3rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            display: block;
+            color: var(--gold);
+        }
+
+        .service-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- FAQ --- */
+        .faq-wrap {
+            max-width: 900px;
+            margin: 4rem auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 2.5rem 0;
+            cursor: pointer;
+        }
+
+        .faq-question {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            margin-top: 1.5rem;
+        }
+
+        .faq-icon::before { content: '+'; font-family: sans-serif; font-size: 1.8rem; color: var(--gold); }
+        .faq-item.active .faq-icon::before { content: '-'; }
+
+        /* --- CONTACT --- */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 6rem;
+            background: #000;
+            padding: 8rem 5%;
+        }
+
+        .hours-list {
+            margin-top: 2rem;
+        }
+
+        .hour-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .hour-day { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--gold); }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+            filter: grayscale(1) invert(0.9) contrast(1.2);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 5rem 5%;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        .social-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 0.1em;
+        }
+
+        @media (max-width: 968px) {
+            .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            h1.hero-title { font-size: 6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <video autoplay muted loop playsinline poster="John_Scott_interrior.webp" id="bgVideo">
+            <source src="waveform.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle reveal">Somerville, Massachusetts</p>
+            <h1 class="hero-title reveal">JOHN SCOTT <br><span class="gold-text">AUDIO ENGINEER</span></h1>
+            <a href="https://smarturl.it/PHX_DOWN_BOOKING" class="btn-gold reveal" target="_blank">Access the Studio</a>
+        </div>
+    </section>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <span>SNOOP DOGG</span><span>·</span><span>LIL BABY</span><span>·</span><span>AYE THATS QUAY</span><span>·</span>
+            <span>SNOOP DOGG</span><span>·</span><span>LIL BABY</span><span>·</span><span>AYE THATS QUAY</span><span>·</span>
+            <span>SNOOP DOGG</span><span>·</span><span>LIL BABY</span><span>·</span><span>AYE THATS QUAY</span>
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="about-grid">
+            <div class="about-image reveal">
+                <img src="Screenshot_2026-04-04_190042.png" alt="John Scott Studio Session">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title reveal">THE <span class="gold-text">ENGINEER</span></h2>
+                <div class="about-copy reveal">
+                    John Scott is a master engineer and the force behind Phoenix Down Recording. From platinum-selling icons to the next generation of sound, Scott combines precision engineering with creative production to deliver records that dominate the mix.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sessions">
+        <h2 class="section-title reveal text-center">STUDIO <span class="gold-text">SESSIONS</span></h2>
+        <div class="gallery-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+            <div class="reveal">
+                <div class="gallery-item" style="height: 450px;">
+                    <img src="Screenshot_2026-04-04_185132.png" alt="Normani with John Scott">
+                </div>
+                <div style="padding: 1.5rem 0;">
+                    <h3 style="font-family: 'Bebas Neue'; font-size: 2.2rem; margin-bottom: 0.2rem;">@NORMANI</h3>
+                    <p style="color: var(--gold); font-weight: 700; letter-spacing: 0.1em; font-size: 0.9rem;">ALBUM: DOPAMINE</p>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="gallery-item" style="height: 450px;">
+                    <img src="lil_baby_session.jpg" alt="Lil Baby with John Scott">
+                </div>
+                <div style="padding: 1.5rem 0;">
+                    <h3 style="font-family: 'Bebas Neue'; font-size: 2.2rem; margin-bottom: 0.2rem;">LIL BABY</h3>
+                    <p style="color: var(--gold); font-weight: 700; letter-spacing: 0.1em; font-size: 0.9rem;">TRACK: BABY</p>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="gallery-item" style="height: 450px;">
+                    <img src="Screenshot_2026-04-04_190111.png" alt="Milzy Session Blanco">
+                </div>
+                <div style="padding: 1.5rem 0;">
+                    <h3 style="font-family: 'Bebas Neue'; font-size: 2.2rem; margin-bottom: 0.2rem;">MILZY</h3>
+                    <p style="color: var(--gold); font-weight: 700; letter-spacing: 0.1em; font-size: 0.9rem;">TRACK: BLANCO</p>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="gallery-item" style="height: 450px;">
+                    <img src="Screenshot_2026-04-04_190042.png" alt="Snoop Dogg Session">
+                </div>
+                <div style="padding: 1.5rem 0;">
+                    <h3 style="font-family: 'Bebas Neue'; font-size: 2.2rem; margin-bottom: 0.2rem;">SNOOP DOGG</h3>
+                    <p style="color: var(--gold); font-weight: 700; letter-spacing: 0.1em; font-size: 0.9rem;">PLATINUM SESSIONS</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="studio" style="background: var(--bg-dark);">
+        <div class="text-center">
+            <h2 class="section-title reveal">THE <span class="gold-text">SPACE</span></h2>
+            <p class="reveal" style="color: var(--text-gray); max-width: 700px; margin: 0 auto;">Elite hardware. Precise acoustics. A creative sanctuary engineered for total sonic clarity.</p>
+        </div>
+        <div class="gallery-grid" style="grid-template-columns: 1fr 1fr; margin-top: 4rem;">
+            <div class="gallery-item reveal" style="height: 550px;">
+                <img src="John_Scott_interrior.webp" alt="Phoenix Down Interior Wide">
+            </div>
+            <div class="gallery-item reveal" style="height: 550px;">
+                <img src="John_Scott_interiror_2.webp" alt="Studio Console Detail">
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title reveal text-center">PRECISION <span class="gold-text">SESSIONS</span></h2>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <span class="service-icon">🎙</span>
+                <h3>Recording</h3>
+                <p>Full-scale live tracking and vocal isolation in a zero-noise controlled environment.</p>
+            </div>
+            <div class="service-card reveal">
+                <span class="service-icon">🎛</span>
+                <h3>Mixing</h3>
+                <p>Advanced rhythmic and frequency alignment for radio-ready commercial standards.</p>
+            </div>
+            <div class="service-card reveal">
+                <span class="service-icon">🎬</span>
+                <h3>Mastering</h3>
+                <p>The final layer of sonic brilliance, depth, and loudness for every audio platform.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" style="background: var(--bg-dark);">
+        <h2 class="section-title reveal text-center">COMMON <span class="gold-text">INQUIRIES</span></h2>
+        <div class="faq-wrap">
+            <div class="faq-item reveal">
+                <div class="faq-question">What is your turnaround for mixing? <span class="faq-icon"></span></div>
+                <div class="faq-answer">Standard delivery is 3-5 business days. Rapid turnaround options are available for priority projects.</div>
+            </div>
+            <div class="faq-item reveal">
+                <div class="faq-question">Can I book the studio without an engineer? <span class="faq-icon"></span></div>
+                <div class="faq-answer">No. All sessions include a certified engineer to manage the hardware and ensure the equipment's integrity.</div>
+            </div>
+            <div class="faq-item reveal">
+                <div class="faq-question">Do you offer full beat production? <span class="faq-icon"></span></div>
+                <div class="faq-answer">Yes. John Scott offers full-session production, vocal arrangement, and beat creation as premium add-ons.</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="contact-wrap" id="contact">
+        <div class="reveal">
+            <h2 class="section-title">Studio <span class="gold-text">Access</span></h2>
+            <div class="hours-list">
+                <div class="hour-row"><span class="hour-day">Mon–Fri</span><span class="hour-time">10AM – 3AM</span></div>
+                <div class="hour-row"><span class="hour-day">Saturday</span><span class="hour-time">10AM – 2AM</span></div>
+                <div class="hour-row"><span class="hour-day">Sunday</span><span class="hour-time">12PM – 5PM | 9PM – 3AM</span></div>
+            </div>
+            <div style="margin-top: 3.5rem;">
+                <p style="font-weight: 700; font-size: 1.2rem;">228 Lowell St, Somerville, MA 02144</p>
+                <p style="margin-bottom: 2.5rem; color: var(--gold);">+1 973-525-9445</p>
+                <a href="https://smarturl.it/PHX_DOWN_BOOKING" class="btn-gold">Secure Session</a>
+            </div>
+        </div>
+        <div class="reveal">
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2946.904423403567!2d-71.1065099!3d42.387146!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e3772f778d9489%3A0xc0f19c8f62c64b63!2s228%20Lowell%20St%2C%20Somerville%2C%20MA%2002144%2C%20USA!5e0!3m2!1sen!2suk!4v1712251543210!5m2!1sen!2suk" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.1em; color: var(--gold);">JOHN SCOTT</div>
+        <div style="opacity: 0.6;">&copy; 2024 PHOENIX DOWN RECORDING</div>
+        <a href="https://instagram.com/johnscottengineer" class="social-link" target="_blank">@johnscottengineer</a>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
